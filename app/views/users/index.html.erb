@@ -1,0 +1,49 @@
+
+<div class="container">
+  <h1>Discover Users</h1>
+
+  <p>Find people to connect with on Odin Book.</p>
+
+  <% if @users.any? %>
+    <% @users.each do |user| %>
+      <div>
+        <% if user.profile&.avatar&.attached? %>
+          <%= image_tag user.profile.avatar,
+              alt: "#{user.email}'s profile photo",
+              width: 80,
+              height: 80 %>
+        <% end %>
+
+        <h2><%= user.email %></h2>
+
+        <% if user.profile&.bio.present? %>
+          <p><%= user.profile.bio %></p>
+        <% end %>
+
+        <%= link_to "View Profile", user_path(user) %>
+
+        <% request = @sent_requests[user.id] %>
+
+        <% if @following_ids.include?(user.id) %>
+          <p>Following</p>
+        <% elsif request&.pending? %>
+          <p>Follow request pending</p>
+        <% elsif request&.rejected? %>
+          <p>Follow request was rejected</p>
+        <% else %>
+          <%= button_to "Send Follow Request",
+              follow_requests_path,
+              method: :post,
+              params: { recipient_id: user.id } %>
+        <% end %>
+      </div>
+
+      <hr>
+    <% end %>
+  <% else %>
+    <p>No other users have joined yet.</p>
+  <% end %>
+
+  <%= link_to "Follow Requests", follow_requests_path %>
+  <p><%= link_to "Back to Feed", posts_path %></p>
+</div>

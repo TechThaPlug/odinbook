@@ -1,0 +1,49 @@
+
+<div class="container">
+  <h1>Follow Requests</h1>
+
+  <section>
+    <h2>Received Requests</h2>
+
+    <% if @received_requests.any? %>
+      <% @received_requests.each do |request| %>
+        <div>
+          <p><%= request.requester.email %> wants to follow you.</p>
+
+          <%= button_to "Accept",
+              accept_follow_request_path(request),
+              method: :patch %>
+
+          <%= button_to "Reject",
+              reject_follow_request_path(request),
+              method: :patch %>
+        </div>
+        <hr>
+      <% end %>
+    <% else %>
+      <p>You have no pending follow requests.</p>
+    <% end %>
+  </section>
+
+  <section>
+    <h2>Sent Requests</h2>
+
+    <% if @sent_requests.any? %>
+      <% @sent_requests.each do |request| %>
+        <div>
+          <p>Pending request to <%= request.recipient.email %>.</p>
+
+          <%= button_to "Cancel Request",
+              follow_request_path(request),
+              method: :delete %>
+        </div>
+        <hr>
+      <% end %>
+    <% else %>
+      <p>You have no pending sent requests.</p>
+    <% end %>
+  </section>
+
+  <p><%= link_to "Discover Users", users_path %></p>
+  <p><%= link_to "Back to Feed", posts_path %></p>
+</div>

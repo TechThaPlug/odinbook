@@ -1,0 +1,30 @@
+
+<div class="container">
+  <h1>Welcome to Odin Book</h1>
+
+  <p>Connect with friends, share updates, and see what's happening.</p>
+
+  <p>Signed in as: <%= current_user.email %></p>
+
+  <div>
+    <%= link_to "My Profile", profile_path %>
+  </div>
+
+  <div>
+    <%= link_to "Discover Users", users_path %>
+  </div>
+
+  <div>
+    <%= link_to "Follow Requests", follow_requests_path %>
+  </div>
+
+  <div>
+    <%= link_to "View Feed", posts_path %>
+  </div>
+
+  <div>
+    <%= button_to "Sign out",
+        destroy_user_session_path,
+        method: :delete %>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+
+<div class="container">
+  <h1>Post</h1>
+
+  <div class="post">
+    <p>
+      <strong><%= @post.user.email %></strong>
+    </p>
+
+    <p><%= @post.content %></p>
+
+    <p>
+      <small>
+        Posted <%= time_ago_in_words(@post.created_at) %> ago
+      </small>
+    </p>
+  </div>
+
+  <% if @post.user == current_user %>
+    <%= link_to "Edit Post", edit_post_path(@post) %>
+
+    <%= button_to "Delete Post",
+        post_path(@post),
+        method: :delete,
+        data: { turbo_confirm: "Are you sure?" } %>
+  <% end %>
+
+  <hr>
+
+  <h2>Likes</h2>
+
+  <p><%= @post.likes.count %> likes</p>
+
+  <% if @post.likes.exists?(user: current_user) %>
+    <% like = @post.likes.find_by(user: current_user) %>
+
+    <%= button_to "Unlike",
+        post_like_path(@post, like),
+        method: :delete %>
+  <% else %>
+    <%= button_to "Like",
+        post_likes_path(@post),
+        method: :post %>
+  <% end %>
+
+  <hr>
+
+  <h2>Comments</h2>
+
+  <% @post.comments.includes(:user).order(created_at: :asc).each do |comment| %>
+    <div class="comment">
+      <p>
+        <strong><%= comment.user.email %></strong>
+      </p>
+
+      <p><%= comment.content %></p>
+
+      <small><%= time_ago_in_words(comment.created_at) %> ago</small>
+
+      <% if comment.user == current_user %>
+        <%= button_to "Delete Comment",
+            post_comment_path(@post, comment),
+            method: :delete,
+            data: { turbo_confirm: "Delete this comment?" } %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <h3>Add a Comment</h3>
+
+  <%= form_with model: [@post, Comment.new] do |form| %>
+    <div>
+      <%= form.label :content, "Your comment" %>
+      <%= form.text_area :content, rows: 3 %>
+    </div>
+
+    <div>
+      <%= form.submit "Add Comment" %>
+    </div>
+  <% end %>
+
+  <%= link_to "Back to Feed", posts_path %>
+</div>

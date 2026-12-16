@@ -1,0 +1,47 @@
+
+<div class="container">
+  <h1>Edit My Profile</h1>
+
+  <% if @profile.errors.any? %>
+    <div>
+      <h2>There were errors:</h2>
+      <ul>
+        <% @profile.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @profile,
+      url: profile_path,
+      method: :patch do |form| %>
+
+    <div>
+      <%= form.label :bio, "About me" %>
+      <%= form.text_area :bio, rows: 5 %>
+    </div>
+
+    <div>
+      <%= form.label :avatar, "Profile Photo" %>
+      <%= form.file_field :avatar,
+          accept: "image/png,image/jpeg,image/webp" %>
+    </div>
+
+    <% if @profile.avatar.attached? && @profile.avatar.blob.persisted? %>
+      <div>
+        <p>Current profile photo:</p>
+        <%= image_tag @profile.avatar,
+            alt: "Current profile avatar",
+            width: 120,
+            height: 120 %>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.submit "Save Profile" %>
+    </div>
+  <% end %>
+
+  <%= link_to "Cancel", profile_path %>
+</div>

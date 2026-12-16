@@ -1,0 +1,30 @@
+<div class="container">
+  <h1>My Profile</h1>
+
+  <% if @profile.avatar.attached? %>
+    <div>
+      <%= image_tag @profile.avatar,
+          alt: "Profile avatar",
+          width: 150,
+          height: 150 %>
+    </div>
+  <% end %>
+
+  <h2><%= current_user.email %></h2>
+
+  <div>
+    <h3>Bio</h3>
+
+    <% if @profile.bio.present? %>
+      <p><%= @profile.bio %></p>
+    <% else %>
+      <p>You haven't added a bio yet.</p>
+    <% end %>
+  </div>
+
+  <%= link_to "Edit Profile", edit_profile_path %>
+
+  <p>
+    <%= link_to "Back to Feed", posts_path %>
+  </p>
+</div>

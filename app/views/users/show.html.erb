@@ -1,0 +1,32 @@
+<div class="container">
+  <h1>User Profile</h1>
+
+  <% if @profile&.avatar&.attached? && @profile.avatar.blob.persisted? %>
+    <div>
+      <%= image_tag @profile.avatar,
+          alt: "#{@user.email}'s profile photo",
+          width: 150,
+          height: 150 %>
+    </div>
+  <% end %>
+
+  <h2><%= @user.email %></h2>
+
+  <div>
+    <h3>About</h3>
+
+    <% if @profile&.bio.present? %>
+      <p><%= @profile.bio %></p>
+    <% else %>
+      <p>This user hasn't added a bio yet.</p>
+    <% end %>
+  </div>
+
+  <p>
+    <%= link_to "Discover Users", users_path %>
+  </p>
+
+  <p>
+    <%= link_to "Back to Feed", posts_path %>
+  </p>
+</div>
